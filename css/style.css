@@ -1,0 +1,304 @@
+
+/* ==========================
+   Scroll Reveal Animation
+========================== */
+
+.reveal,
+.reveal-up,
+.reveal-left,
+.reveal-right {
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal,
+.reveal-up {
+    transform: translateY(60px);
+}
+
+.reveal-left {
+    transform: translateX(-60px);
+}
+
+.reveal-right {
+    transform: translateX(60px);
+}
+
+.reveal.active,
+.reveal-up.active,
+.reveal-left.active,
+.reveal-right.active {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+
+/* ==========================
+   Floating Background Orbs
+========================== */
+
+.orb{
+    position:absolute;
+    border-radius:9999px;
+    filter:blur(90px);
+    opacity:.35;
+    animation:float 10s ease-in-out infinite;
+}
+
+.orb-1{
+    width:350px;
+    height:350px;
+
+    background:#2563eb;
+
+    top:80px;
+    left:15%;
+}
+
+.orb-2{
+    width:280px;
+    height:280px;
+
+    background:#3b82f6;
+
+    right:10%;
+    top:200px;
+
+    animation-delay:2s;
+}
+
+.orb-3{
+    width:220px;
+    height:220px;
+
+    background:#60a5fa;
+
+    bottom:80px;
+    left:45%;
+
+    animation-delay:4s;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px) translateX(0px);
+    }
+
+    50%{
+        transform:translateY(-35px) translateX(25px);
+    }
+
+    100%{
+        transform:translateY(0px) translateX(0px);
+    }
+
+}
+
+/* ==========================
+   Premium Cards
+========================== */
+
+.premium-card{
+    transition:all .45s ease;
+}
+
+.premium-card:hover{
+    transform:translateY(-14px);
+    border-color:#3b82f6;
+
+    background:#1a1f2e;
+
+    box-shadow:
+        0 25px 50px rgba(37,99,235,.15),
+        0 0 40px rgba(37,99,235,.08);
+}
+.premium-icon{
+    transition:all .4s ease;
+}
+
+.premium-card:hover .premium-icon{
+
+    transform:scale(1.15) rotate(6deg);
+
+    color:#60a5fa;
+}
+
+
+/* ==========================
+   Featured Project Image
+========================== */
+
+.project-image{
+
+    width:100%;
+
+    border-radius:24px;
+
+    border:1px solid #374151;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.45);
+
+    transition:all .55s ease;
+
+}
+
+.group:hover .project-image{
+
+    transform:
+        perspective(1200px)
+        rotateY(-5deg)
+        scale(1.04);
+
+    border-color:#3b82f6;
+
+    box-shadow:
+        0 30px 70px rgba(37,99,235,.25),
+        0 0 40px rgba(37,99,235,.15);
+
+}
+
+#cursor-glow{
+    position:fixed;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:rgba(59,130,246,.12);
+    filter:blur(90px);
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:0;
+    transition:transform .08s linear;
+}
+#cursor-glow.active {
+    width: 380px;
+    height: 380px;
+    background: rgba(59,130,246,.20);
+    transition: width .3s ease, height .3s ease, background .3s ease;
+}
+
+/* Floating Background Orbs */
+
+.orb{
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .18;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.orb1{
+    width:320px;
+    height:320px;
+    background:#2563eb;
+    top:10%;
+    left:-100px;
+    animation: float1 18s ease-in-out infinite;
+}
+
+.orb2{
+    width:260px;
+    height:260px;
+    background:#3b82f6;
+    right:-80px;
+    top:45%;
+    animation: float2 22s ease-in-out infinite;
+}
+
+.orb3{
+    width:220px;
+    height:220px;
+    background:#60a5fa;
+    bottom:-80px;
+    left:35%;
+    animation: float3 26s ease-in-out infinite;
+}
+
+@keyframes float1{
+    0%,100%{
+        transform:translateY(0) translateX(0);
+    }
+    50%{
+        transform:translateY(-60px) translateX(40px);
+    }
+}
+
+@keyframes float2{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(70px);
+    }
+}
+
+@keyframes float3{
+    0%,100%{
+        transform:translateX(0);
+    }
+    50%{
+        transform:translateX(-80px);
+    }
+}
+
+
+body {
+padding-top:80px;
+}
+
+
+
+.testimonial > div::before {
+
+content:"";
+position:absolute;
+inset:-2px;
+background: radial-gradient(
+circle at top right,
+rgba(250,204,21,0.18),
+transparent 40%
+),
+#050505;
+
+border-radius:24px;
+
+z-index:-1;
+
+opacity:0;
+
+transition:.5s;
+
+}
+
+
+.testimonial:hover > div::before{
+
+opacity:1;
+
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.nav-link {
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #3b82f6;
+}
+
+/* Prevent horizontal overflow */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
